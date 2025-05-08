@@ -1229,12 +1229,9 @@ export default class Carousel extends Component {
         } : undefined;
 
         const mainDimension = vertical ? { height: itemHeight } : { width: itemWidth };
-        const specificProps = this._needsScrollView() ? {
-            key: keyExtractor ? keyExtractor(item, index) : this._getKeyExtractor(item, index)
-        } : {};
-
+        const uniqueKey = keyExtractor ? keyExtractor(item, index) : this._getKeyExtractor(item, index);
         return (
-            <Component style={[mainDimension, slideStyle, animatedStyle]} pointerEvents={'box-none'} {...specificProps}>
+            <Component style={[mainDimension, slideStyle, animatedStyle]} pointerEvents={'box-none'} key={uniqueKey}>
                 { renderItem({ item, index }, parallaxProps) }
             </Component>
         );
